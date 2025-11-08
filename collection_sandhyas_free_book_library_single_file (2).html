@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>$COLLECTION — Free Book Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Libre+Franklin:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --mint:#c6f7e2;
+      --blush:#ffdbe6;
+      --lavender:#e9ddff;
+      --accent:#8a6bff;
+      --card:#fff;
+      --shadow:0 6px 16px rgba(0,0,0,0.08);
+    }
+    body{margin:0;font-family:'Libre Franklin',sans-serif;
+      background:linear-gradient(135deg,var(--mint),var(--blush) 40%,var(--lavender));
+      color:#222;}
+    header{padding:60px 20px;text-align:center;}
+    header h1{font-family:'Dancing Script',cursive;font-size:48px;margin:0;color:#5a3fc0;}
+    header p{color:#555;margin-top:10px;font-size:18px;}
+
+    .logo{
+      font-family:'Dancing Script',cursive;
+      font-size:26px;
+      background:linear-gradient(90deg,var(--accent),#6be1c5);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      cursor:pointer;
+    }
+    .logo:hover::after{
+      content:' — for someone special ✨';
+      font-family:'Libre Franklin',sans-serif;
+      font-size:14px;color:#555;
+      -webkit-text-fill-color:initial;
+    }
+
+    main{max-width:1100px;margin:0 auto;padding:20px;}
+
+    section{margin:50px 0;}
+    h2{font-family:'Dancing Script',cursive;font-size:32px;color:#5a3fc0;margin-bottom:20px;}
+
+    .featured{
+      display:flex;flex-wrap:wrap;align-items:center;gap:20px;
+      background:rgba(255,255,255,0.7);padding:20px;border-radius:20px;box-shadow:var(--shadow);
+    }
+    .featured img{width:160px;height:240px;object-fit:cover;border-radius:12px;}
+    .featured div{max-width:600px;}
+    .featured p{color:#444;}
+
+    .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+    .book{background:rgba(255,255,255,0.7);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow);transition:transform .3s;}
+    .book:hover{transform:translateY(-6px);}
+    .book img{width:100%;height:260px;object-fit:cover;border-radius:12px;}
+    .book h3{margin:10px 0 4px;font-family:'Dancing Script',cursive;color:#5a3fc0;}
+
+    form{display:flex;flex-direction:column;gap:10px;max-width:400px;}
+    input,textarea,button{padding:10px;border:none;border-radius:8px;box-shadow:inset 0 1px 3px rgba(0,0,0,0.1);}
+    button{background:linear-gradient(90deg,var(--accent),#6be1c5);color:#fff;font-weight:600;cursor:pointer;transition:transform .3s;}
+    button:hover{transform:scale(1.05);}
+
+    .guestbook-entries{margin-top:20px;}
+    .entry{background:rgba(255,255,255,0.7);padding:10px 14px;border-radius:10px;margin-bottom:8px;box-shadow:var(--shadow);}
+
+    footer{
+      background:linear-gradient(90deg,rgba(255,255,255,0.85),rgba(255,255,255,0.6));
+      backdrop-filter:blur(6px);
+      box-shadow:0 -4px 16px rgba(0,0,0,0.05);
+      padding:40px 20px;
+      margin-top:60px;
+    }
+    .footer-content{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;}
+    .footer-line{font-size:14px;color:#666;}
+    .footer-symbol{
+      display:flex;align-items:center;gap:8px;
+      background:linear-gradient(90deg,var(--accent),#6be1c5);
+      color:white;padding:8px 16px;border-radius:999px;font-family:'Dancing Script',cursive;font-size:20px;
+      box-shadow:var(--shadow);transition:transform .3s ease;
+    }
+    .footer-symbol:hover{transform:scale(1.05);}
+    .footer-symbol span{display:inline-block;transform:rotate(6deg);}
+    .footer-hidden{font-size:13px;color:#6b6b6b;opacity:0;transition:opacity .5s ease;margin-top:8px;}
+    .footer-symbol:hover + .footer-hidden{opacity:1;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">S.</div>
+    <h1>$COLLECTION</h1>
+    <p>A free library of stories and dreams, built for someone who inspires them ✨</p>
+  </header>
+
+  <main>
+    <section id="featured">
+      <h2>Featured Novel</h2>
+      <div class="featured">
+        <img src="https://m.media-amazon.com/images/I/81zZ3H5N6FL._SL1500_.jpg" alt="Amar Bell cover">
+        <div>
+          <h3>Amar Bell</h3>
+          <p>A tender tale of timeless love and emotional depth — a story that resonates with hearts that still believe in forever.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <h2>Novel Collection</h2>
+      <div class="catalog">
+        <div class="book">
+          <img src="https://m.media-amazon.com/images/I/61MuV1pQpIL._SL1200_.jpg" alt="Zindagi Gulzar Hai cover">
+          <h3>Zindagi Gulzar Hai</h3>
+          <p>A story that celebrates resilience, self-worth, and the poetry of everyday life.</p>
+        </div>
+        <div class="book">
+          <img src="https://m.media-amazon.com/images/I/71A1bN5dS5L._SL1500_.jpg" alt="Pride and Prejudice cover">
+          <h3>Pride and Prejudice</h3>
+          <p>Classic romance that speaks of pride, prejudice, and perfect love.</p>
+        </div>
+        <div class="book">
+          <img src="https://m.media-amazon.com/images/I/81rO+Y+w6nL._SL1500_.jpg" alt="The Alchemist cover">
+          <h3>The Alchemist</h3>
+          <p>Follow your dreams and listen to your heart — every step is part of destiny’s plan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="borrow">
+      <h2>Borrow a Book</h2>
+      <form id="borrowForm">
+        <input type="text" id="name" placeholder="Your name" required>
+        <input type="text" id="book" placeholder="Book title" required>
+        <button type="submit">Reserve</button>
+      </form>
+      <p id="borrowMsg"></p>
+    </section>
+
+    <section id="guestbook">
+      <h2>Guestbook 💌</h2>
+      <form id="guestForm">
+        <input type="text" id="guestName" placeholder="Your name" required>
+        <textarea id="guestMessage" placeholder="Write a birthday wish or note..." required></textarea>
+        <button type="submit">Send Wish</button>
+      </form>
+      <div class="guestbook-entries" id="entries"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-line">Made with pastel dreams and literary care ✨</div>
+      <div class="footer-symbol" title="Hover for a secret">
+        <span>RAJA.</span> <span>BHARTU.</span>
+      </div>
+      <div class="footer-hidden">The initials of someone quietly crafting this shelf 💫</div>
+      <div class="footer-line">© $COLLECTION · A free book library built with joy</div>
+    </div>
+  </footer>
+
+  <script>
+    // Borrow form
+    document.getElementById('borrowForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const name=document.getElementById('name').value;
+      const book=document.getElementById('book').value;
+      document.getElementById('borrowMsg').innerText=`📚 ${name}, your reservation for “${book}” is noted!`;
+      e.target.reset();
+    });
+
+    // Guestbook
+    const entriesDiv=document.getElementById('entries');
+    const saved=JSON.parse(localStorage.getItem('guestEntries')||'[]');
+    saved.forEach(addEntry);
+    document.getElementById('guestForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const n=document.getElementById('guestName').value;
+      const m=document.getElementById('guestMessage').value;
+      const entry={name:n,message:m};
+      addEntry(entry);
+      saved.push(entry);
+      localStorage.setItem('guestEntries',JSON.stringify(saved));
+      e.target.reset();
+    });
+    function addEntry({name,message}){
+      const div=document.createElement('div');
+      div.className='entry';
+      div.innerHTML=`<strong>${name}:</strong> ${message}`;
+      entriesDiv.prepend(div);
+    }
+  </script>
+</body>
+</html>
